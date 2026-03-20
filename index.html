@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeoBharat</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="api.js"></script>
+<script defer src="script.js"></script>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar" id="navbar">
+  <div class="logo">NeoBharat</div>
+
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="products.html">Products</a>
+    <a href="why.html">Why Us</a>
+    <a href="testimonials.html">Testimonials</a>
+    <a href="cart.html" class="cart-link">
+      Cart <span class="cart-count" id="cartCount">0</span>
+    </a>
+  </div>
+
+  <button class="nav-btn" id="authButton" onclick="showLoginModal()">Get Started</button>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Reviving India's Superfoods</h1>
+    <p>Pure. Powerful. Millets.</p>
+    <button class="primary-btn" onclick="location.href='products.html'">Explore Products</button>
+    <button class="secondary-btn" onclick="location.href='about.html'">Why Millets?</button>
+  </div>
+</section>
+
+<!-- ================= WHY MILLETS ================= -->
+<section>
+  <h2>Why Millets?</h2>
+  <p class="subtitle">
+    Ancient grains packed with modern nutrition. Millets are the sustainable superfoods
+    that nourished our ancestors and can power our future.
+  </p>
+
+  <div class="grid-3">
+    <div class="card">
+      <h3>High Fiber</h3>
+      <p>Rich in dietary fiber for better digestion and gut health.</p>
+    </div>
+
+    <div class="card">
+      <h3>Rich in Protein</h3>
+      <p>Complete protein source with essential amino acids.</p>
+    </div>
+
+    <div class="card">
+      <h3>Gluten Free</h3>
+      <p>Naturally gluten-free, perfect for sensitive stomachs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="products">
+  <h2>Our Products</h2>
+  <p class="subtitle">
+    Discover our range of premium millet-based products, crafted with care for your health
+  </p>
+
+  <div class="grid-3">
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5" alt="">
+      <div class="product-content">
+        <h3>Foxtail Millet</h3>
+        <p>Premium quality foxtail millet for daily nutrition</p>
+        <div class="price-row">
+          <span class="price">₹299</span>
+          <button class="buy-btn" onclick="addToCart('Foxtail Millet',299)">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d" alt="">
+      <div class="product-content">
+        <h3>Millet Crackers</h3>
+        <p>Crispy and healthy snacking option</p>
+        <div class="price-row">
+          <span class="price">₹199</span>
+          <button class="buy-btn" onclick="addToCart('Millet Crackers',199)">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c" alt="">
+      <div class="product-content">
+        <h3>Millet Cereal Mix</h3>
+        <p>Start your day with nutritious breakfast</p>
+        <div class="price-row">
+          <span class="price">₹349</span>
+          <button class="buy-btn" onclick="addToCart('Millet Cereal Mix',349)">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE ================= -->
+<section>
+  <h2>Why Choose NeoBharat</h2>
+  <p class="subtitle">
+    We're committed to bringing you the finest quality millets while supporting sustainable practices
+  </p>
+
+  <div class="grid-3">
+    <div class="card">
+      <h3>Organic Farming</h3>
+      <p>Grown without harmful pesticides or chemicals</p>
+    </div>
+
+    <div class="card">
+      <h3>Sustainable Packaging</h3>
+      <p>Eco-friendly packaging that cares for the planet</p>
+    </div>
+
+    <div class="card">
+      <h3>Farmer Support</h3>
+      <p>Direct support to local farmers and communities</p>
+    </div>
+
+    <div class="card">
+      <h3>100% Natural</h3>
+      <p>No preservatives, no additives, just pure goodness</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section>
+  <h2>What Our Customers Say</h2>
+  <p class="subtitle">
+    Join thousands of happy customers who have made the switch to healthier living
+  </p>
+
+  <div class="grid-3">
+    <div class="testimonial-card">
+      <p>"NeoBharat has transformed my breakfast routine! Highly recommend!"</p>
+      <strong>Priya Sharma</strong>
+    </div>
+
+    <div class="testimonial-card">
+      <p>"As a fitness professional, I always recommend NeoBharat products."</p>
+      <strong>Rajesh Kumar</strong>
+    </div>
+
+    <div class="testimonial-card">
+      <p>"Perfect for my busy schedule. Great taste and guilt-free snacking."</p>
+      <strong>Anita Desai</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<section class="newsletter">
+  <h2>Join the Millet Movement</h2>
+  <p>Subscribe to our newsletter for exclusive offers, recipes, and health tips</p>
+  <br>
+  <input type="email" id="email" placeholder="Enter your email">
+  <button onclick="subscribe()">Subscribe</button>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="grid-3">
+    <div>
+      <h3>NeoBharat</h3>
+      <p>Reviving India's ancient superfoods for modern wellness</p>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <p>Home</p>
+      <p>About</p>
+      <p>Products</p>
+      <p>Testimonials</p>
+    </div>
+
+    <div>
+      <h4>Contact Us</h4>
+      <p>123 Heritage Street, Mumbai</p>
+      <p>+91 98765 43210</p>
+      <p>hello@neobharat.com</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= AUTH MODAL ================= -->
+<div id="authModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="hideLoginModal()">&times;</span>
+    
+    <h2>Welcome to NeoBharat</h2>
+    
+    <!-- Login Form -->
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <h3>Login</h3>
+      <div class="form-group">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+      </div>
+      <button type="submit" class="primary-btn" id="loginBtn">Login</button>
+      <p class="switch-auth">
+        Don't have an account? <a href="#" onclick="toggleAuthTab('register')">Register</a>
+      </p>
+    </form>
+    
+    <!-- Register Form -->
+    <form id="registerForm" onsubmit="handleRegister(event)" style="display: none;">
+      <h3>Register</h3>
+      <div class="form-group">
+        <label for="registerName">Name</label>
+        <input type="text" id="registerName" placeholder="Enter your name" required>
+      </div>
+      <div class="form-group">
+        <label for="registerEmail">Email</label>
+        <input type="email" id="registerEmail" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label for="registerPassword">Password</label>
+        <input type="password" id="registerPassword" placeholder="Create a password" required>
+      </div>
+      <div class="form-group">
+        <label for="registerConfirmPassword">Confirm Password</label>
+        <input type="password" id="registerConfirmPassword" placeholder="Confirm your password" required>
+      </div>
+      <button type="submit" class="primary-btn" id="registerBtn">Register</button>
+      <p class="switch-auth">
+        Already have an account? <a href="#" onclick="toggleAuthTab('login')">Login</a>
+      </p>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

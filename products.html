@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products - NeoBharat</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script defer src="api.js"></script>
+<script defer src="script.js"></script>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar" id="navbar">
+  <div class="logo">NeoBharat</div>
+
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="products.html">Products</a>
+    <a href="why.html">Why Us</a>
+    <a href="testimonials.html">Testimonials</a>
+    <a href="cart.html" class="cart-link">
+      Cart <span class="cart-count" id="cartCount">0</span>
+    </a>
+  </div>
+
+  <button class="nav-btn" id="authButton" onclick="showLoginModal()">Get Started</button>
+</header>
+
+<!-- ================= PAGE HEADER ================= -->
+<section style="padding-top:160px; text-align:center;">
+  <h2>Our Premium Millet Collection</h2>
+  <p class="subtitle">
+    Clean nutrition. Sustainable farming. Authentic Indian grains.
+  </p>
+</section>
+
+<!-- ================= SHOP LAYOUT ================= -->
+<div class="shop-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h3>Categories</h3>
+    <ul>
+      <li onclick="filterProducts('all')">All Products</li>
+      <li onclick="filterProducts('grain')">Millet Grains</li>
+      <li onclick="filterProducts('snack')">Healthy Snacks</li>
+      <li onclick="filterProducts('breakfast')">Breakfast Items</li>
+    </ul>
+
+    <h3>Price</h3>
+    <ul>
+      <li onclick="filterPrice(200)">Below ₹200</li>
+      <li onclick="filterPrice(300)">Below ₹300</li>
+      <li onclick="filterPrice(500)">Below ₹500</li>
+    </ul>
+  </aside>
+
+  <!-- Products - Dynamically Loaded -->
+  <div class="products-area">
+    <div class="product-grid" id="productsGrid">
+      <div class="loading">Loading products from server...</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ================= AUTH MODAL ================= -->
+<div id="authModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="hideLoginModal()">&times;</span>
+    
+    <h2>Welcome to NeoBharat</h2>
+    
+    <!-- Login Form -->
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <h3>Login</h3>
+      <div class="form-group">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+      </div>
+      <button type="submit" class="primary-btn" id="loginBtn">Login</button>
+      <p class="switch-auth">
+        Don't have an account? <a href="#" onclick="toggleAuthTab('register')">Register</a>
+      </p>
+    </form>
+    
+    <!-- Register Form -->
+    <form id="registerForm" onsubmit="handleRegister(event)" style="display: none;">
+      <h3>Register</h3>
+      <div class="form-group">
+        <label for="registerName">Name</label>
+        <input type="text" id="registerName" placeholder="Enter your name" required>
+      </div>
+      <div class="form-group">
+        <label for="registerEmail">Email</label>
+        <input type="email" id="registerEmail" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group">
+        <label for="registerPassword">Password</label>
+        <input type="password" id="registerPassword" placeholder="Create a password" required>
+      </div>
+      <div class="form-group">
+        <label for="registerConfirmPassword">Confirm Password</label>
+        <input type="password" id="registerConfirmPassword" placeholder="Confirm your password" required>
+      </div>
+      <button type="submit" class="primary-btn" id="registerBtn">Register</button>
+      <p class="switch-auth">
+        Already have an account? <a href="#" onclick="toggleAuthTab('login')">Login</a>
+      </p>
+    </form>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  © 2026 NeoBharat. All Rights Reserved.
+</footer>
+
+</body>
+</html>
